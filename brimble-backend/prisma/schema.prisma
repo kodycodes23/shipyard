@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum DeploymentStatus {
+  PENDING
+  BUILDING
+  DEPLOYING
+  RUNNING
+  FAILED
+}
+
+model Deployment {
+  id          String           @id @default(cuid())
+  gitUrl      String
+  status      DeploymentStatus
+  imageTag    String
+  containerId String?
+  logs        String
+  createdAt   DateTime         @default(now())
+}

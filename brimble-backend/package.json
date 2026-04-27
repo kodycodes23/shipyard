@@ -1,0 +1,40 @@
+{
+  "name": "brimble-backend",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "kody",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "start:bg": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-bg.ps1",
+    "stop:bg": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/stop-bg.ps1",
+    "status:bg": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/status-bg.ps1",
+    "kill:4000": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/kill-port-4000.ps1",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.3",
+    "@libsql/kysely-libsql": "^0.4.1",
+    "@prisma/adapter-libsql": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "adm-zip": "^0.5.17",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "kysely": "^0.28.8",
+    "multer": "^2.1.1",
+    "prisma": "^7.8.0",
+    "simple-git": "^3.36.0",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.1.0",
+    "@types/node": "^25.6.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
