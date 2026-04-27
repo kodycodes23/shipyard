@@ -1,0 +1,54 @@
+services:
+  backend:
+    build:
+      context: ./brimble-backend
+    environment:
+      - PORT=4000
+      - CADDY_ADMIN_URL=http://caddy:2019
+      - APP_ROUTE_PREFIX=/app
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost}
+      - RAILPACK_BIN=/usr/local/bin/railpack
+      - DEPLOYMENT_DOCKER_NETWORK=${DEPLOYMENT_DOCKER_NETWORK:-brimble-compose-net}
+    ports:
+      - "4000:4000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - brimble-net
+
+  frontend:
+    build:
+      context: ./brimble-frontend
+    environment:
+      - VITE_API_PROXY_TARGET=http://backend:4000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - brimble-net
+
+  caddy:
+    image: caddy:latest
+    environment:
+      - CADDY_ADMIN=0.0.0.0:2019
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - brimble-net
+
+networks:
+  brimble-net:
+    name: ${DEPLOYMENT_DOCKER_NETWORK:-brimble-compose-net}
+    #name: brimble-net
+volumes:
+  caddy_data:
+  caddy_config:
